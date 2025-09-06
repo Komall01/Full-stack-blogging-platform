@@ -1,0 +1,59 @@
+<div *ngIf="auth.isLoggedIn(); else notLogged" class="container mt-4">
+
+  <!-- 🎯 Write something amazing + Create Post -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h5>Write something amazing</h5>
+      <small class="text-muted">Share your thoughts with the world!</small>
+    </div>
+    <button routerLink="/new" class="btn btn-success">➕ Create Post</button>
+  </div>
+
+  <!-- 🔍 Search Bar -->
+  <div class="input-group mb-4">
+    <input [(ngModel)]="q"
+           (keyup.enter)="load()"
+           class="form-control"
+           placeholder="Search posts by title..." />
+    <button class="btn btn-primary" (click)="load()">Search</button>
+    <button class="btn btn-outline-secondary ms-2" (click)="seeAll()" [disabled]="showingAll">See All Posts</button>
+  </div>
+
+  <!-- 📌 Posts Grid -->
+  <div class="row">
+    <div *ngFor="let p of posts" class="col-md-6 col-lg-4 mb-4">
+      <div class="card shadow-sm p-3 h-100">
+        <h5 class="card-title">{{ p.title }}</h5>
+        <p class="card-text">{{ p.content | slice:0:100 }}...</p>
+        <div class="d-flex justify-content-between mt-3">
+          <a [routerLink]="['/post', p.slug]" class="btn btn-sm btn-info">View Details</a>
+          <div>
+            <a *ngIf="auth.isLoggedIn()" [routerLink]="['/edit', p.id]" class="btn btn-sm btn-warning me-1">Edit</a>
+            <button *ngIf="auth.isLoggedIn()" class="btn btn-sm btn-danger" (click)="deletePost(p.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🚫 No posts found -->
+    <div *ngIf="posts.length === 0" class="text-center text-muted mt-4">
+      No posts found.
+    </div>
+  </div>
+
+  <!-- 📑 Pagination -->
+  <div *ngIf="!showingAll && posts.length > 0" class="d-flex justify-content-between mt-4">
+    <button class="btn btn-outline-primary" (click)="prev()" [disabled]="page===0">⬅ Prev</button>
+    <span>Page {{ page + 1 }} of {{ totalPages }}</span>
+    <button class="btn btn-outline-primary" (click)="next()" [disabled]="page + 1 >= totalPages">Next ➡</button>
+  </div>
+
+</div>
+
+<!-- 🔒 Not logged in -->
+<ng-template #notLogged>
+  <div class="text-center mt-5">
+    <h4 class="text-muted">🔒 Please log in to see posts</h4>
+    <button routerLink="/login" class="btn btn-primary mt-3">Go to Login</button>
+  </div>
+</ng-template>

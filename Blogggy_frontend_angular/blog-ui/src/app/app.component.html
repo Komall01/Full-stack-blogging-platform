@@ -1,0 +1,19 @@
+<!-- Header -->
+<div class="container-fluid p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+  <div>
+    <h3 class="m-0">📝 Bloggy</h3>
+    <small class="text-muted d-block mt-1" *ngIf="auth.isLoggedIn()">
+      Welcome, <strong>{{ auth.getUserName() }}</strong>
+    </small>
+  </div>
+
+  <!-- Logout button -->
+  <div *ngIf="auth.isLoggedIn()">
+    <button class="btn btn-outline-danger" (click)="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- Main content -->
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>

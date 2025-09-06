@@ -1,0 +1,45 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 *ngIf="!editingId">Create New Post</h2>
+      <h2 *ngIf="editingId">Edit Post</h2>
+
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <!-- Title -->
+        <div class="mb-3">
+          <label class="form-label">Title</label>
+          <input formControlName="title" class="form-control" placeholder="Enter blog title" />
+        </div>
+
+        <!-- Author -->
+        <div class="mb-3">
+          <label class="form-label">Author</label>
+          <input formControlName="author" class="form-control" placeholder="Enter author name" />
+        </div>
+
+        <!-- Content -->
+        <div class="mb-3">
+          <label class="form-label">Content</label>
+          <textarea formControlName="content" class="form-control" rows="6" placeholder="Write your blog here..."></textarea>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="mb-3">
+          <label class="form-label">Upload Image</label>
+          <input type="file" class="form-control" (change)="onFileSelected($event)" />
+          <div *ngIf="preview" class="mt-2">
+            <img [src]="preview" class="img-fluid rounded shadow" style="max-height: 300px; object-fit: cover;" />
+          </div>
+        </div>
+
+        <!-- Submit Buttons -->
+        <button type="submit" class="btn btn-success" [disabled]="form.invalid">
+          {{ editingId ? 'Update Post' : 'Create Post' }}
+        </button>
+        <button type="button" class="btn btn-secondary ms-2" (click)="router.navigate(['/posts'])">
+          Cancel
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
